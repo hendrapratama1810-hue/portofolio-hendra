@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hendra Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+a,button{
+    outline:none;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    background:#0b0014;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* PARTICLE CANVAS */
+#particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:15px 50px;
+    display:flex;
+    align-items:center;
+    gap:50px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:60px;
+    box-shadow:0 0 30px rgba(168,85,247,0.4);
+    z-index:1000;
+}
+
+nav h2{
+    font-weight:800;
+    color:#c084fc;
+    text-shadow:0 0 20px #a855f7;
+    margin:0;
+    white-space:nowrap;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#c084fc;
+    text-shadow:0 0 15px #a855f7;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    font-weight:800;
+}
+
+.hero span{
+    color:#c084fc;
+    text-shadow:0 0 25px #a855f7;
+}
+
+.hero img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    margin:25px 0;
+    border:3px solid #a855f7;
+    box-shadow:0 0 40px #a855f7;
+    animation:float 3s ease-in-out infinite;
+}
+
+.typing{
+    font-size:1.3rem;
+    margin-top:10px;
+    height:30px;
+}
+
+.cursor{
+    display:inline-block;
+    width:3px;
+    background:#c084fc;
+    margin-left:5px;
+    animation:blink 1s infinite;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:35px;
+    padding:14px 35px;
+    border:none;
+    border-radius:40px;
+    background:#7e22ce;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 0 25px #7e22ce;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:#a855f7;
+    box-shadow:0 0 50px #a855f7;
+}
+
+/* SECTION */
+section{
+    padding:120px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.3rem;
+    margin-bottom:60px;
+    color:#c084fc;
+    text-shadow:0 0 15px #a855f7;
+}
+
+/* CARD */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:35px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(168,85,247,0.3);
+    transition:.4s;
+    text-align:center;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:0 0 40px #a855f7;
+}
+
+.card a{
+    color:#c084fc;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px;
+    background:#080010;
+    margin-top:80px;
+    opacity:.7;
+}
+
+/* ANIMATIONS */
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+}
+
+@keyframes blink{
+    0%,50%,100%{opacity:1}
+    25%,75%{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+    <h2>Hendra.</h2>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <h1>Halo, Saya <span>Hendra</span></h1>
+
+    <img src="https://image2url.com/r2/default/images/1771068768933-23ce2ff9-0aca-4cac-8b77-e677d7973ae8.jpg">
+
+    <div class="typing">
+        <span id="text"></span><span class="cursor"></span>
+    </div>
+
+    <a href="#project"><button class="btn">Lihat Project</button></a>
+</div>
+
+<section id="about">
+    <h2 class="section-title">Tentang Saya</h2>
+    <div class="cards">
+        <div class="card">Cuma Orang biasa</div>
+        <div class="card">Anak spensa kelas 7c</div>
+        <div class="card">Agama : Hindu</div>
+    </div>
+</section>
+
+<section id="project">
+    <h2 class="section-title">Project</h2>
+    <div class="cards">
+        <div class="card">Web</div>
+        <div class="card">Game roblox</div>
+        <div class="card">Scratch</div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>My Number</h3>
+            <a href="https://wa.me/6283817102474" target="_blank">
+                6283817102474
+            </a>
+        </div>
+        <div class="card">
+            <h3>My Email</h3>
+            <a href="mailto:drazemailquestion@gmail.com">
+                drazemailquestion@gmail.com
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+© 2026 Hendra Portfolio
+</footer>
+
+<script>
+/* TYPING EFFECT */
+const words=["Anak spensa","Kelas 7c","Orang pintar","Developer"];
+let i=0,t=0,deleting=false,text=document.getElementById("text");
+
+function type(){
+    let word=words[i];
+    if(!deleting){
+        text.textContent=word.substring(0,t++);
+        if(t>word.length+10) deleting=true;
+    }else{
+        text.textContent=word.substring(0,t--);
+        if(t==0){ deleting=false;i=(i+1)%words.length; }
+    }
+    setTimeout(type,deleting?50:100);
+}
+type();
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+document.querySelectorAll(".card").forEach(el=>observer.observe(el));
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2+1,
+        dx:(Math.random()-0.5),
+        dy:(Math.random()-0.5)
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#a855f7";
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+        p.x+=p.dx;
+        p.y+=p.dy;
+        if(p.x<0||p.x>canvas.width) p.dx*=-1;
+        if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
